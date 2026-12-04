@@ -1,0 +1,25 @@
+{
+  "createValidTemplate": {
+    "namePrefix": "Produto Schema",
+    "description": "Produto criado para validação de JSON Schema",
+    "price": 15.9,
+    "stock": 20
+  },
+  "createInvalid": {
+    "name": "A",
+    "price": -5
+  },
+  "createUnauthenticatedTemplate": {
+    "namePrefix": "Produto Sem Token",
+    "price": 10.0
+  },
+  "createConflict": {
+    "name": "Arroz Tipo 1 5kg",
+    "price": 28.9
+  },
+  "ids": {
+    "existing": 1,
+    "invalid": "abc",
+    "notFound": 999999
+  }
+}

@@ -194,4 +194,8 @@ Com o servidor rodando localmente na porta padrão (`3000`):
 
 - **Persistência em memória:** Todos os dados criados ou alterados durante a execução permanecem apenas em memória. Ao reiniciar a aplicação, o estado inicial com os dados de teste é restaurado automaticamente.
 - **Autenticação no Swagger UI:** Para testar os endpoints protegidos diretamente pelo Swagger UI, faça login em `POST /api/auth/login`, copie o valor do campo `token`, clique no botão **Authorize** no topo da página `/api-docs` e cole o token.
-- **Testes automatizados:** Conforme solicitado, não foram adicionados testes automatizados neste momento. A separação entre `src/server/app.js` (instância Express exportada) e `src/server/server.js` (`app.listen`), bem como a função `seedDatabase()` em `src/repositories/inMemoryDatabase.js`, já deixam a API pronta para facilitar a criação de testes automatizados futuramente.
+- **Testes automatizados de JSON Schema:** Implementados com **Mocha**, **Chai**, **Supertest**, **Ajv** e relatórios HTML via **Mochawesome**.
+  - Estrutura organizada por módulo em `test/health/`, `test/auth/`, `test/products/` e `test/purchases/`, com funções reutilizáveis em `test/helpers/` e dados externos em JSON em `test/fixtures/`.
+  - Variáveis de ambiente e credenciais de teste configuradas no arquivo `.env` na raiz do projeto (modelo em `.env.example`).
+  - Com a API em execução (`npm start`), execute `npm test` (ou por módulo: `npm run test:health`, `npm run test:auth`, `npm run test:products`, `npm run test:purchases`).
+  - O relatório HTML é gerado automaticamente em `mochawesome-report/relatorio-json-schema.html`.

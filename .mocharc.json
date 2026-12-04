@@ -1,0 +1,14 @@
+{
+  "timeout": 10000,
+  "reporter": "mochawesome",
+  "reporter-option": [
+    "reportDir=mochawesome-report",
+    "reportFilename=relatorio-json-schema",
+    "reportTitle=Relatório de Validação de JSON Schema — API de Compras",
+    "reportPageTitle=API de Compras — Mochawesome",
+    "overwrite=true",
+    "html=true",
+    "json=true",
+    "charts=true"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "createValid": {
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 1
+      }
+    ]
+  },
+  "createInvalidEmptyItems": {
+    "items": []
+  },
+  "createUnauthenticated": {
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 1
+      }
+    ]
+  },
+  "createProductNotFound": {
+    "items": [
+      {
+        "productId": 999999,
+        "quantity": 1
+      }
+    ]
+  },
+  "ids": {
+    "existingOwn": 1,
+    "invalid": "abc",
+    "otherUser": 2,
+    "notFound": 999999
+  }
+}

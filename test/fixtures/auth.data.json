@@ -1,0 +1,14 @@
+{
+  "registerValidTemplate": {
+    "name": "Usuario Schema Teste",
+    "emailPrefix": "schema.teste",
+    "emailDomain": "email.com"
+  },
+  "registerInvalid": {
+    "name": "A",
+    "email": "email-invalido",
+    "password": "123"
+  },
+  "registerConflictName": "Ana Silva",
+  "loginMissingFields": {}
+}
