@@ -2,5 +2,6 @@ node_modules/
 .env
 logs/
 mochawesome-report/
+relatorios/
 npm-debug.log*
 .DS_Store
