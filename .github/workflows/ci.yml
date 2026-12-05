@@ -1,0 +1,58 @@
+name: Testes Automatizados da API
+
+on:
+  pull_request:
+    # Sem restrição de branches, o workflow é executado em qualquer Pull Request
+    # destinado à branch main ou a qualquer branch "filha" dela.
+
+jobs:
+  test:
+    name: Executar testes automatizados
+    runs-on: ubuntu-latest
+
+    env:
+      PORT: 3000
+      JWT_SECRET: chave-secreta-super-segura-api-compras
+      JWT_EXPIRES_IN: 2h
+      LOG_LEVEL: INFO
+      LOG_TO_FILE: false
+      API_BASE_URL: http://localhost:3000
+      SWAGGER_PATH: swagger.json
+      TEST_USER_EMAIL: usuario@exemplo.com
+      TEST_USER_PASSWORD: sua-senha-teste
+      TEST_NEW_USER_PASSWORD: sua-senha-novo-usuario
+      TEST_INVALID_PASSWORD: senha-invalida-teste
+
+    steps:
+      - name: 1. Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 2. Instalar as dependências
+        run: npm ci
+
+      - name: 3. Iniciar a API
+        run: nohup npm start > api.log 2>&1 &
+
+      - name: 4. Aguardar a API ficar disponível (/api/health)
+        run: |
+          echo "Verificando se a API está de pé em http://localhost:3000/api/health..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/health > /dev/null; then
+              echo "API está de pé!"
+              exit 0
+            fi
+            echo "Tentativa $i/30: API ainda não respondeu. Aguardando 1 segundo..."
+            sleep 1
+          done
+          echo "Erro: a API não respondeu dentro do tempo limite de 30 segundos."
+          cat api.log || true
+          exit 1
+
+      - name: 5. Executar os testes automatizados
+        run: npm test
