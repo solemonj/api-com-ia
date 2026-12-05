@@ -199,3 +199,4 @@ Com o servidor rodando localmente na porta padrão (`3000`):
   - Variáveis de ambiente e credenciais de teste configuradas no arquivo `.env` na raiz do projeto (modelo em `.env.example`).
   - Com a API em execução (`npm start`), execute `npm test` (ou por módulo: `npm run test:health`, `npm run test:auth`, `npm run test:products`, `npm run test:purchases`).
   - O relatório HTML é gerado automaticamente em `mochawesome-report/relatorio-json-schema.html`.
+  - Os testes também são executados automaticamente pelo GitHub Actions (`.github/workflows/ci.yml`) em todos os Pull Requests.
