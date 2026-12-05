@@ -18,10 +18,10 @@ jobs:
       LOG_TO_FILE: false
       API_BASE_URL: http://localhost:3000
       SWAGGER_PATH: swagger.json
-      TEST_USER_EMAIL: usuario@exemplo.com
-      TEST_USER_PASSWORD: sua-senha-teste
-      TEST_NEW_USER_PASSWORD: sua-senha-novo-usuario
-      TEST_INVALID_PASSWORD: senha-invalida-teste
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      TEST_NEW_USER_PASSWORD: ${{ secrets.TEST_NEW_USER_PASSWORD }}
+      TEST_INVALID_PASSWORD: ${{ secrets.TEST_INVALID_PASSWORD }}
 
     steps:
       - name: 1. Clonar o projeto
